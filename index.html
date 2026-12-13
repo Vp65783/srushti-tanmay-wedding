@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>॥ शुभ विवाह सोहळा ॥ चि.सौ.का. सृष्टी व चि. तन्मय | 3D Marathi Wedding Invitation</title>
+
+    <!-- Google Fonts: Noto Serif Devanagari, Rozha One, Cinzel Decorative, Cormorant Garamond & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js (r128) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paithaniCrimson: '#3B0714',
+                        royalMaroon: '#24040C',
+                        kumkumRed: '#B91C1C',
+                        haldiGold: '#F59E0B',
+                        templeGold: '#E2B969',
+                        champagneLight: '#FBE8B6',
+                        creamSilk: '#FDF8EF',
+                    },
+                    fontFamily: {
+                        marathiDisplay: ['"Rozha One"', '"Noto Serif Devanagari"', 'serif'],
+                        marathiBody: ['"Noto Serif Devanagari"', 'serif'],
+                        cinzel: ['"Cinzel Decorative"', 'serif'],
+                        editorial: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --gold: #E2B969;
+            --gold-bright: #FBE8B6;
+            --haldi: #F59E0B;
+            --crimson: #3B0714;
+            --cream: #FDF8EF;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background: radial-gradient(circle at 50% 25%, #520A1D 0%, #2B050F 55%, #140207 100%);
+            color: var(--cream);
+            font-family: 'Noto Serif Devanagari', 'Montserrat', serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Fixed Full-Viewport 3D WebGL Canvas */
+        #webgl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: auto;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            outline: none;
+        }
+
+        /* Royal Paithani Vignette Overlay */
+        .vignette-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            background: radial-gradient(circle at center, transparent 42%, rgba(20, 2, 7, 0.84) 100%);
+        }
+
+        /* Peshwai Silk & Temple Gold Glassmorphism */
+        .glass-peshwai {
+            background: rgba(43, 5, 15, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 185, 105, 0.38);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(245, 158, 11, 0.08);
+        }
+
+        .glass-card-hover {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(251, 232, 182, 0.75);
+            box-shadow: 0 26px 65px rgba(0, 0, 0, 0.75), 0 0 28px rgba(245, 158, 11, 0.24);
+        }
+
+        /* Temple Gold Shimmer Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FBE8B6 0%, #E2B969 40%, #F59E0B 72%, #FBE8B6 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShine 5.5s linear infinite;
+        }
+
+        @keyframes goldShine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Royal Marathi CTA Button */
+        .btn-royal {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 50%, #B45309 100%);
+            color: #1F030A;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            border: 1px solid #FBE8B6;
+            box-shadow: 0 0 28px rgba(245, 158, 11, 0.5);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-royal:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 42px rgba(251, 232, 182, 0.8);
+            background: linear-gradient(135deg, #FBE8B6 0%, #F59E0B 100%);
+        }
+        .btn-royal:active {
+            transform: scale(0.98);
+        }
+
+        /* Scroll Container */
+        #ui-scroll-wrapper {
+            position: relative;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .interactive-ui {
+            pointer-events: auto;
+        }
+
+        /* Ornamental Toran Divider */
+        .ornament-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(226, 185, 105, 0.85), transparent);
+        }
+
+        /* Animated Equalizer Bars for Marathi Wedding Jukebox */
+        .music-bar {
+            width: 3px;
+            background: #FBE8B6;
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+        .playing .music-bar:nth-child(1) {
+            animation: eqPulse 0.65s ease-in-out infinite alternate;
+        }
+        .playing .music-bar:nth-child(2) {
+            animation: eqPulse 0.45s ease-in-out 0.15s infinite alternate;
+        }
+        .playing .music-bar:nth-child(3) {
+            animation: eqPulse 0.55s ease-in-out 0.3s infinite alternate;
+        }
+        @keyframes eqPulse {
+            0% { height: 4px; }
+            100% { height: 14px; }
+        }
+
+        /* English Subtitle Toggle Support */
+        body.marathi-only .en-sub {
+            display: none !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A0309;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(226, 185, 105, 0.55);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-haldiGold selection:text-royalMaroon">
+
+    <!-- Hosted Marathi Wedding Song Audio Element -->
+    <audio id="hosted-wedding-audio" src="./assets/marathi-wedding-song.mp3" loop preload="auto"></audio>
+
+    <!-- Fixed 3D WebGL Canvas -->
+    <div id="webgl-container" aria-hidden="true"></div>
+    <div class="vignette-overlay" aria-hidden="true"></div>
+
+    <!-- Top Floating Royal Header -->
+    <header class="fixed top-0 left-0 right-0 z-30 px-3 sm:px-6 py-3 flex items-center justify-between pointer-events-none">
+        <!-- Left Monogram Badge -->
+        <div class="interactive-ui glass-peshwai h-10 px-3.5 sm:px-4 rounded-full flex items-center gap-2">
+            <span class="text-haldiGold text-sm">&#10048;</span>
+            <span id="nav-monogram" class="font-marathiDisplay text-sm sm:text-base text-champagneLight tracking-wide">सृष्टी &hearts; तन्मय</span>
+        </div>
+
+        <!-- Center Quick Navigation (Desktop) -->
+        <nav id="desktop-nav" class="interactive-ui hidden lg:flex glass-peshwai h-10 px-4 rounded-full items-center gap-4 text-xs text-creamSilk/90 opacity-0 pointer-events-none transition-opacity duration-700">
+            <button onclick="scrollToSection('hero')" class="hover:text-haldiGold transition cursor-pointer">स्वागतम्</button>
+            <button onclick="scrollToSection('couple')" class="hover:text-haldiGold transition cursor-pointer">वधू-वर</button>
+            <button onclick="scrollToSection('events')" class="hover:text-haldiGold transition cursor-pointer">विवाह सोहळा</button>
+            <button onclick="scrollToSection('venue')" class="hover:text-haldiGold transition cursor-pointer">विवाहस्थळ</button>
+            <button onclick="scrollToSection('rsvp')" class="hover:text-haldiGold transition cursor-pointer text-champagneLight font-semibold">आशीर्वाद / RSVP</button>
+        </nav>
+
+        <!-- Right Controls: Marathi Wedding Jukebox, Bilingual Toggle & Client Demo -->
+        <div class="interactive-ui flex items-center gap-1.5 sm:gap-2 relative">
+            <!-- Marathi Wedding Jukebox Pill -->
+            <div class="glass-peshwai h-10 px-2.5 sm:px-3.5 rounded-full flex items-center gap-1.5 sm:gap-2 text-xs text-champagneLight hover:border-haldiGold transition">
+                <button id="audio-toggle" onclick="toggleMarathiMusic()" title="मराठी लग्नगीत व मंगलाष्टक प्ले/पॉज" class="flex items-center gap-1.5 cursor-pointer">
+                    <div id="music-bars" class="flex items-end gap-0.5 h-3.5">
+                        <span class="music-bar h-1.5"></span>
+                        <span class="music-bar h-3"></span>
+                        <span class="music-bar h-2"></span>
+                    </div>
+                    <span id="audio-label" class="text-[11px] font-medium max-w-[115px] sm:max-w-[165px] truncate">शुभमंगल सावधान Off</span>
+                </button>
+                <button onclick="switchMarathiTrack(1)" title="पुढील मराठी लग्नगीत (Next Song)" class="px-1.5 py-0.5 rounded-full bg-haldiGold/20 hover:bg-haldiGold/40 text-champagneLight text-[10px] transition cursor-pointer">
+                    &#9197;
+                </button>
+                <button onclick="toggleMusicDrawer()" title="मराठी विवाह संगीत यादी (Tracklist)" class="px-1.5 py-0.5 rounded-full hover:bg-haldiGold/25 text-templeGold text-[11px] transition cursor-pointer">
+                    &#9776;
+                </button>
+            </div>
+
+            <!-- Marathi Wedding Song Jukebox Drawer -->
+            <div id="music-drawer" class="hidden absolute top-12 right-0 w-72 sm:w-80 glass-peshwai rounded-2xl p-4 border-templeGold/60 shadow-2xl z-40 text-left">
+                <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-templeGold/25">
+                    <div>
+                        <p class="text-xs font-bold text-champagneLight">॥ मराठी विवाह संगीत व मंगलाष्टक ॥</p>
+                        <p class="text-[10px] font-sans text-templeGold/80">Marathi Wedding Jukebox &amp; Song Selector</p>
+                    </div>
+                    <button onclick="toggleMusicDrawer()" class="text-creamSilk/70 hover:text-champagneLight text-base px-1 cursor-pointer">&times;</button>
+                </div>
+
+                <!-- Built-in Hosted Marathi Wedding Song + Traditional Synthesized Tracks -->
+                <div class="space-y-1.5 text-xs">
+                    <button onclick="selectHostedMarathiSong()" id="track-btn-hosted" class="w-full text-left px-3 py-2 rounded-xl bg-haldiGold/25 border border-haldiGold/70 text-champagneLight flex items-center justify-between transition cursor-pointer">
+                        <div>
+                            <div class="font-semibold">१. शुभमंगल सावधान (Shubh Mangal Savdhan)</div>
+                            <div id="hosted-song-subtitle" class="text-[10px] text-templeGold/90">Default Marathi Wedding Song • MP3</div>
+                        </div>
+                        <span class="text-haldiGold text-xs">&#9835;</span>
+                    </button>
+
+                    <button onclick="selectMarathiTrack(0)" id="track-btn-0" class="w-full text-left px-3 py-2 rounded-xl bg-black/35 border border-templeGold/25 text-creamSilk/90 hover:border-haldiGold/50 flex items-center justify-between transition cursor-pointer">
+                        <div>
+                            <div class="font-semibold">२. मंगलाष्टक (शुभमंगल सावधान)</div>
+                            <div class="text-[10px] text-templeGold/80">स्वस्ति श्री गणनायकं • सनई, घंटानाद व चौघडा</div>
+                        </div>
+                        <span class="text-templeGold/60 text-xs">&#9835;</span>
+                    </button>
+
+                    <button onclick="selectMarathiTrack(1)" id="track-btn-1" class="w-full text-left px-3 py-2 rounded-xl bg-black/35 border border-templeGold/25 text-creamSilk/90 hover:border-haldiGold/50 flex items-center justify-between transition cursor-pointer">
+                        <div>
+                            <div class="font-semibold">३. नववधू प्रिया मी बावरते</div>
+                            <div class="text-[10px] text-templeGold/80">पारंपरिक लग्नगीत • बासरी व तबला</div>
+                        </div>
+                        <span class="text-templeGold/60 text-xs">&#9835;</span>
+                    </button>
+
+                    <button onclick="selectMarathiTrack(2)" id="track-btn-2" class="w-full text-left px-3 py-2 rounded-xl bg-black/35 border border-templeGold/25 text-creamSilk/90 hover:border-haldiGold/50 flex items-center justify-between transition cursor-pointer">
+                        <div>
+                            <div class="font-semibold">४. सप्तपदी व वरात — सनई-चौघडा</div>
+                            <div class="text-[10px] text-templeGold/80">विवाह मिरवणूक • राग यमन व हलगी</div>
+                        </div>
+                        <span class="text-templeGold/60 text-xs">&#9835;</span>
+                    </button>
+                </div>
+
+                <!-- Replay Mangalashtak From Beginning -->
+                <button onclick="replayMangalashtak()" class="mt-2.5 w-full py-1.5 px-3 rounded-xl bg-kumkumRed/40 hover:bg-kumkumRed/60 border border-templeGold/40 text-[11px] text-champagneLight flex items-center justify-center gap-1.5 transition cursor-pointer">
+                    <span>&#8635;</span>
+                    <span>मंगलाष्टक सुरुवातीपासून ऐका (Replay Mangalashtak)</span>
+                </button>
+
+                <!-- Custom Marathi MP3 Upload for Changing Song Anytime -->
+                <div class="mt-2.5 pt-2.5 border-t border-templeGold/25">
+                    <label for="custom-mp3-input" class="w-full cursor-pointer flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-black/45 hover:bg-haldiGold/20 border border-dashed border-templeGold/50 text-[11px] text-champagneLight transition">
+                        <span>&#127925;</span>
+                        <span id="custom-mp3-label">नवीन मराठी MP3 गाणे अपलोड करा (Upload Song)</span>
+                    </label>
+                    <input type="file" id="custom-mp3-input" accept="audio/*" onchange="handleCustomAudioUpload(event)" class="hidden">
+                </div>
+            </div>
+
+            <!-- Bilingual Toggle (मराठी + Eng / मराठी Only) -->
+            <button id="lang-toggle" onclick="toggleLanguageMode()" title="Switch Marathi Only / Marathi + English" class="glass-peshwai h-10 px-2.5 sm:px-3 rounded-full flex items-center gap-1 text-[11px] text-templeGold hover:border-haldiGold transition cursor-pointer">
+                <span id="lang-label">मराठी + Eng</span>
+            </button>
+
+            <!-- Client Customizer Gear Button -->
+            <button onclick="toggleCustomizerModal()" title="Client Demo Customizer" class="glass-peshwai h-10 px-2.5 sm:px-3 rounded-full flex items-center gap-1.5 text-xs text-champagneLight hover:border-haldiGold transition cursor-pointer">
+                <svg class="w-4 h-4 text-haldiGold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                <span class="hidden md:inline text-[10px] font-sans uppercase tracking-wider">Client Demo</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Bottom Navigation Bar (Revealed after opening envelope) -->
+    <nav id="mobile-nav" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 lg:hidden glass-peshwai px-3 py-2 rounded-full flex items-center gap-1 opacity-0 pointer-events-none transition-opacity duration-700">
+        <button onclick="scrollToSection('hero')" class="px-2.5 py-1 text-[11px] text-champagneLight">स्वागतम्</button>
+        <button onclick="scrollToSection('couple')" class="px-2.5 py-1 text-[11px] text-creamSilk/85">वधू-वर</button>
+        <button onclick="scrollToSection('events')" class="px-2.5 py-1 text-[11px] text-creamSilk/85">सोहळा</button>
+        <button onclick="scrollToSection('venue')" class="px-2.5 py-1 text-[11px] text-creamSilk/85">स्थळ</button>
+        <button onclick="scrollToSection('rsvp')" class="px-2.5 py-1 text-[11px] text-haldiGold font-semibold">आशीर्वाद</button>
+    </nav>
+
+    <!-- Main Scrollable Storytelling & Invitation Content -->
+    <main id="ui-scroll-wrapper">
+
+        <!-- SECTION 1: HERO & INTERACTIVE 3D ENVELOPE ENTRY -->
+        <section id="hero" class="min-h-screen w-full flex flex-col justify-between items-center px-4 pt-20 pb-10 text-center relative">
+            <!-- Top Sacred Marathi Invocations -->
+            <div class="max-w-xl mx-auto mt-1 glass-peshwai px-6 py-2.5 rounded-full border-templeGold/40">
+                <p class="text-xs sm:text-sm text-champagneLight font-semibold tracking-wide">
+                    ॥ श्री गणेशाय नमः ॥ &nbsp;&bull;&nbsp; कुर्यात् सदा मंगलम् !!
+                </p>
+                <p class="en-sub text-[10px] font-sans tracking-[0.2em] uppercase text-templeGold/80 mt-0.5">
+                    Shri Ganeshaya Namah &bull; May Auspiciousness Always Prevail
+                </p>
+            </div>
+
+            <!-- Spacer so the 3D Rajmudra-Sealed Envelope is the clear centerpiece -->
+            <div class="my-auto py-24 sm:py-28 pointer-events-none select-none">
+                <p id="envelope-hint" class="text-xs sm:text-sm text-champagneLight animate-pulse bg-paithaniCrimson/80 px-5 py-2 rounded-full border border-templeGold/45 backdrop-blur-sm shadow-lg">
+                    निमंत्रण पत्रिका उघडण्यासाठी राजमुद्रेवर क्लिक करा
+                    <span class="en-sub block text-[10px] font-sans tracking-widest uppercase text-templeGold/85 mt-0.5">Tap the Sacred Rajmudra Seal or Button Below to Unveil</span>
+                </p>
+            </div>
+
+            <!-- Bottom Hero Title & CTA -->
+            <div class="interactive-ui max-w-2xl mx-auto glass-peshwai px-6 py-6 sm:px-10 sm:py-8 rounded-3xl">
+                <p class="text-xs sm:text-sm text-haldiGold font-semibold tracking-wider mb-1">
+                    ॥ शुभ विवाह सोहळा ॥ <span class="en-sub font-sans uppercase text-[11px] tracking-[0.22em] text-templeGold">Shubh Vivah Sohala</span>
+                </p>
+                <h1 id="hero-couple-names" class="font-marathiDisplay text-4xl sm:text-6xl font-normal text-gold-gradient leading-tight py-1">
+                    चि.सौ.का. सृष्टी <span class="text-2xl sm:text-4xl align-middle text-champagneLight">व</span> चि. तन्मय
+                </h1>
+                <p class="en-sub font-cinzel text-sm sm:text-base tracking-[0.22em] text-champagneLight/90 uppercase mt-0.5">
+                    Srushti &amp; Tanmay
+                </p>
+
+                <div class="ornament-line w-44 mx-auto my-3"></div>
+
+                <p id="hero-wedding-date" class="text-base sm:text-lg text-creamSilk/95">
+                    सोमवार, दि. २८ डिसेंबर २०२६ &bull; दुपारी १२ वा. २० मि.
+                </p>
+                <p class="en-sub text-xs font-sans text-templeGold/90 mt-0.5">
+                    Monday, 28 December 2026 &bull; 12:20 PM &bull; Swanand Marriage Hall, Ambernath (East)
+                </p>
+
+                <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="open-invitation-btn" onclick="openRoyalInvitation()" class="btn-royal px-8 py-3.5 rounded-full text-sm sm:text-base cursor-pointer w-full sm:w-auto">
+                        निमंत्रण उघडा <span class="en-sub text-xs font-sans uppercase tracking-wider ml-1">(Open Invitation)</span>
+                    </button>
+                    <button id="scroll-down-btn" onclick="scrollToSection('couple')" class="hidden px-6 py-3 rounded-full text-xs sm:text-sm border border-templeGold/50 text-champagneLight hover:bg-haldiGold/15 transition w-full sm:w-auto cursor-pointer">
+                        विवाह सोहळा पहा &darr; <span class="en-sub font-sans text-[11px]">(Explore)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- POST-ENVELOPE CONTENT (Unlocked & Smoothly Revealed) -->
+        <div id="invitation-body" class="hidden">
+
+            <!-- SECTION 2: BRIDE & GROOM (वधू-वर परिचय) + UPDATED ENGLISH WEDDING COUNTDOWN -->
+            <section id="couple" class="min-h-screen w-full flex items-center justify-center px-4 py-24">
+                <div class="interactive-ui max-w-5xl w-full mx-auto space-y-10">
+
+                    <!-- Updated English "Wedding Countdown" Banner -->
+                    <div class="glass-peshwai rounded-3xl p-6 sm:p-10 text-center">
+                        <p class="text-xs sm:text-sm text-haldiGold font-semibold tracking-wider">
+                            मिती मार्गशीर्ष कृ. पंचमी शके १९४८, सोमवार दि. २८/१२/२०२६
+                        </p>
+                        <p class="en-sub text-[11px] font-sans uppercase tracking-[0.2em] text-templeGold/85 mt-0.5">
+                            Margashirsha Krishna Panchami, Shaka 1948 &bull; Auspicious Muhurat: 12:20 PM
+                        </p>
+
+                        <!-- Clean English Header: Wedding Countdown -->
+                        <h2 class="font-cinzel text-2xl sm:text-4xl text-gold-gradient font-bold tracking-wider mt-4 mb-1">
+                            Wedding Countdown
+                        </h2>
+                        <p class="text-xs sm:text-sm text-champagneLight/85 mb-6">
+                            शुभ विवाह मुहूर्ताचे उलटगणन &bull; सोमवारी २८ डिसेंबर २०२६, दु. १२:२० वा.
+                        </p>
+
+                        <div class="grid grid-cols-4 gap-2 sm:gap-6 max-w-xl mx-auto">
+                            <div class="bg-black/45 border border-templeGold/35 rounded-2xl p-3 sm:p-5">
+                                <div id="cd-days" class="font-cinzel text-2xl sm:text-4xl text-champagneLight font-bold">00</div>
+                                <div class="text-xs font-sans uppercase tracking-wider text-templeGold mt-1">Days</div>
+                            </div>
+                            <div class="bg-black/45 border border-templeGold/35 rounded-2xl p-3 sm:p-5">
+                                <div id="cd-hours" class="font-cinzel text-2xl sm:text-4xl text-champagneLight font-bold">00</div>
+                                <div class="text-xs font-sans uppercase tracking-wider text-templeGold mt-1">Hours</div>
+                            </div>
+                            <div class="bg-black/45 border border-templeGold/35 rounded-2xl p-3 sm:p-5">
+                                <div id="cd-mins" class="font-cinzel text-2xl sm:text-4xl text-champagneLight font-bold">00</div>
+                                <div class="text-xs font-sans uppercase tracking-wider text-templeGold mt-1">Mins</div>
+                            </div>
+                            <div class="bg-black/45 border border-templeGold/35 rounded-2xl p-3 sm:p-5">
+                                <div id="cd-secs" class="font-cinzel text-2xl sm:text-4xl text-champagneLight font-bold">00</div>
+                                <div class="text-xs font-sans uppercase tracking-wider text-templeGold mt-1">Secs</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bride & Groom Cards (Exact Marathi Card Details) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Bride Card -->
+                        <div class="glass-peshwai glass-card-hover rounded-3xl p-7 sm:p-9 relative overflow-hidden">
+                            <span class="inline-block text-xs px-3 py-1 rounded-full bg-haldiGold/20 border border-haldiGold/40 text-champagneLight">
+                                वधू परिचय <span class="en-sub font-sans uppercase text-[10px] ml-1">&bull; The Bride</span>
+                            </span>
+                            <h3 id="bride-card-name" class="font-marathiDisplay text-3xl sm:text-4xl text-gold-gradient mt-3">
+                                चि.सौ.का. सृष्टी
+                            </h3>
+                            <p class="en-sub font-cinzel text-sm tracking-widest text-champagneLight uppercase">Srushti Mallesh Algera</p>
+                            <div class="ornament-line w-28 my-4"></div>
+                            <p class="text-base sm:text-lg text-creamSilk/95 leading-relaxed">
+                                (श्री. मल्लेश सा. अलगेरा, रा. वर्धमान नगर, अंबरनाथ यांची कन्या)
+                            </p>
+                            <p class="en-sub text-xs font-sans text-templeGold/90 mt-2 leading-relaxed">
+                                Beloved daughter of Shri. Mallesh S. Algera, residing at Vardhaman Nagar, Ambernath.
+                            </p>
+                        </div>
+
+                        <!-- Groom Card -->
+                        <div class="glass-peshwai glass-card-hover rounded-3xl p-7 sm:p-9 relative overflow-hidden">
+                            <span class="inline-block text-xs px-3 py-1 rounded-full bg-haldiGold/20 border border-haldiGold/40 text-champagneLight">
+                                वर परिचय <span class="en-sub font-sans uppercase text-[10px] ml-1">&bull; The Groom</span>
+                            </span>
+                            <h3 id="groom-card-name" class="font-marathiDisplay text-3xl sm:text-4xl text-gold-gradient mt-3">
+                                चि. तन्मय
+                            </h3>
+                            <p class="en-sub font-cinzel text-sm tracking-widest text-champagneLight uppercase">Tanmay Jayant Jadhav</p>
+                            <div class="ornament-line w-28 my-4"></div>
+                            <p class="text-base sm:text-lg text-creamSilk/95 leading-relaxed">
+                                (श्री. जयंत महादेव जाधव यांचा जेष्ठ पुत्र रा. अंबरनाथ, मु.पो. कलमवाडी, ता. पोलादपूर, जि. रायगड)
+                            </p>
+                            <p class="en-sub text-xs font-sans text-templeGold/90 mt-2 leading-relaxed">
+                                Eldest son of Shri. Jayant Mahadev Jadhav, residing at Ambernath; At Post Kalamwadi, Tal. Poladpur, Dist. Raigad.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 3: MARATHI WEDDING EVENTS (हळदी समारंभ व शुभ विवाह सोहळा) -->
+            <section id="events" class="min-h-screen w-full flex items-center justify-center px-4 py-24">
+                <div class="interactive-ui max-w-5xl w-full mx-auto">
+                    <div class="text-center mb-12 glass-peshwai max-w-2xl mx-auto p-6 sm:p-8 rounded-3xl">
+                        <p class="text-xs sm:text-sm text-haldiGold font-semibold">॥ मांगलिक कार्यक्रम ॥</p>
+                        <h2 class="font-marathiDisplay text-3xl sm:text-5xl text-creamSilk mt-1">विवाह सोहळ्याची रूपरेषा</h2>
+                        <p class="en-sub font-editorial italic text-xl text-champagneLight mt-1">Sacred Ceremonies &amp; Auspicious Timings</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Event 1: Haldi Samarambh -->
+                        <div class="glass-peshwai glass-card-hover rounded-3xl p-7 sm:p-9 flex flex-col justify-between border-haldiGold/50">
+                            <div>
+                                <div class="flex items-center justify-between mb-5">
+                                    <div class="w-12 h-12 rounded-2xl bg-haldiGold/20 border border-haldiGold/60 flex items-center justify-center text-haldiGold">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                                    </div>
+                                    <span class="text-xs px-3 py-1 rounded-full bg-haldiGold/15 text-haldiGold border border-haldiGold/30">पूर्वसंध्येचा सोहळा</span>
+                                </div>
+
+                                <h3 class="font-marathiDisplay text-3xl text-gold-gradient">हळदी समारंभ</h3>
+                                <p class="en-sub font-cinzel text-xs tracking-widest uppercase text-champagneLight mt-0.5">Haldi Samarambh</p>
+
+                                <div class="ornament-line w-24 my-4"></div>
+
+                                <p class="text-base sm:text-lg text-creamSilk/90 leading-relaxed">
+                                    सुवर्ण हळदीच्या उटण्याने आणि मंगल गीतांच्या सुरात वधू-वरांना शुभाशीर्वाद देण्याचा आनंददायी सोहळा.
+                                </p>
+                                <p class="en-sub text-xs font-sans text-creamSilk/70 mt-2">
+                                    A joyful evening bathed in auspicious turmeric blessings, traditional Marathi folk songs, and marigold warmth.
+                                </p>
+                            </div>
+
+                            <div class="mt-6 pt-5 border-t border-templeGold/25 space-y-2 text-sm">
+                                <p class="text-champagneLight font-semibold flex items-center gap-2">
+                                    <span>&#128197;</span> रविवारी २७/१२/२०२६ रोजी सायं. ६.३० वा.
+                                </p>
+                                <p class="en-sub text-xs font-sans text-templeGold/85 pl-6">Sunday, 27 December 2026 &bull; 6:30 PM Onwards</p>
+                                <p class="text-creamSilk/90 flex items-center gap-2 pt-1">
+                                    <span>&#128205;</span> स्थळ: वर्धमान नगर, अंबरनाथ (पूर्व)
+                                </p>
+                                <p class="en-sub text-xs font-sans text-creamSilk/65 pl-6">Vardhaman Nagar, Ambernath (East)</p>
+                            </div>
+                        </div>
+
+                        <!-- Event 2: Shubh Vivah Sohala -->
+                        <div class="glass-peshwai glass-card-hover rounded-3xl p-7 sm:p-9 flex flex-col justify-between border-champagneLight/60 shadow-[0_0_35px_rgba(245,158,11,0.18)]">
+                            <div>
+                                <div class="flex items-center justify-between mb-5">
+                                    <div class="w-12 h-12 rounded-2xl bg-kumkumRed/40 border border-templeGold flex items-center justify-center text-champagneLight">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                                    </div>
+                                    <span class="text-xs px-3 py-1 rounded-full bg-kumkumRed/50 text-champagneLight border border-templeGold/50 font-semibold">शुभ मुहूर्त</span>
+                                </div>
+
+                                <h3 class="font-marathiDisplay text-3xl text-gold-gradient">शुभ विवाह सोहळा</h3>
+                                <p class="en-sub font-cinzel text-xs tracking-widest uppercase text-champagneLight mt-0.5">Shubh Vivah Sohala &bull; Royal Wedding</p>
+
+                                <div class="ornament-line w-24 my-4"></div>
+
+                                <p class="text-base sm:text-lg text-creamSilk/95 leading-relaxed">
+                                    मिती मार्गशीर्ष कृ. पंचमी शके १९४८, सनई-चौघड्यांच्या मंगल स्वरात आणि मंगलाष्टकांच्या साक्षीने संपन्न होणारा शुभ विवाह सोहळा.
+                                </p>
+                                <p class="en-sub text-xs font-sans text-creamSilk/75 mt-2">
+                                    Sacred Vedic wedding vows amidst Mangalashtak chants, shower of Akshata, and traditional Sanai-Chaughada.
+                                </p>
+                            </div>
+
+                            <div class="mt-6 pt-5 border-t border-templeGold/30 space-y-2 text-sm">
+                                <p class="text-champagneLight font-semibold flex items-center gap-2">
+                                    <span>&#128197;</span> सोमवार दि. २८/१२/२०२६ रोजी दुपारी १२ वा. २० मि.
+                                </p>
+                                <p class="en-sub text-xs font-sans text-templeGold/90 pl-6">Monday, 28 December 2026 &bull; 12:20 PM Auspicious Muhurat</p>
+                                <p class="text-creamSilk/95 flex items-center gap-2 pt-1">
+                                    <span>&#127963;</span> स्थळ: स्वानंद मॅरेज हॉल, बि-कॅबीन रोड, अंबरनाथ (पूर्व)
+                                </p>
+                                <p class="en-sub text-xs font-sans text-creamSilk/70 pl-6">Swanand Marriage Hall, B-Cabin Road, Ambernath (East)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: VENUE & HOSTS (विवाहस्थळ व निमंत्रक) -->
+            <section id="venue" class="min-h-screen w-full flex items-center justify-center px-4 py-24">
+                <div class="interactive-ui max-w-4xl w-full mx-auto glass-peshwai rounded-3xl p-7 sm:p-12">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <span class="text-xs sm:text-sm text-haldiGold font-semibold">॥ विवाहस्थळ ॥ <span class="en-sub font-sans uppercase text-[10px] tracking-widest text-templeGold ml-1">Wedding Venue</span></span>
+                            <h2 id="venue-title" class="font-marathiDisplay text-3xl sm:text-4xl text-creamSilk mt-2">
+                                स्वानंद मॅरेज हॉल
+                            </h2>
+                            <p id="venue-location" class="text-lg sm:text-xl text-champagneLight mt-1">
+                                बि-कॅबीन रोड, अंबरनाथ (पूर्व)
+                            </p>
+                            <p class="en-sub text-xs font-sans text-templeGold/90 mt-0.5">
+                                Swanand Marriage Hall, B-Cabin Road, Ambernath (East), Maharashtra
+                            </p>
+
+                            <div class="ornament-line w-28 my-5"></div>
+
+                            <!-- Hosts / Nimantrak Section -->
+                            <div class="bg-black/35 border border-templeGold/30 rounded-2xl p-4 mb-6">
+                                <p class="text-xs text-haldiGold font-semibold">॥ निमंत्रक ॥ <span class="en-sub font-sans uppercase text-[10px] text-templeGold/80 ml-1">Warmly Invited By</span></p>
+                                <p id="hosts-name" class="font-marathiDisplay text-2xl text-champagneLight mt-1">
+                                    समस्त अलगेरा परिवार
+                                </p>
+                                <p class="en-sub text-xs font-sans text-creamSilk/75 mt-0.5">
+                                    Samast Algera Parivar &amp; Relatives
+                                </p>
+                            </div>
+
+                            <div class="mt-4">
+                                <a id="maps-link" href="https://maps.google.com/?q=Swanand+Marriage+Hall+B+Cabin+Road+Ambernath+East" target="_blank" rel="noopener noreferrer" class="btn-royal inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs sm:text-sm">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    नकाशा पहा <span class="en-sub font-sans text-[11px] uppercase">(Google Maps)</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Sacred Mangal Kalash & Peshwai Arch Emblem Card -->
+                        <div class="bg-black/40 border border-templeGold/35 rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+                            <svg class="w-44 h-44 text-templeGold drop-shadow-[0_0_18px_rgba(245,158,11,0.4)]" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <!-- Peshwai Temple Arch -->
+                                <path d="M35 170 L35 85 C35 55 100 25 100 25 C100 25 165 55 165 85 L165 170" stroke="#E2B969" stroke-width="2"/>
+                                <path d="M25 170 L175 170" stroke="#F59E0B" stroke-width="2.5"/>
+                                <!-- Mango Leaves (आंब्याची पाने) -->
+                                <path d="M100 88 C80 65 65 72 72 88" fill="rgba(34,197,94,0.22)" stroke="#E2B969"/>
+                                <path d="M100 88 C120 65 135 72 128 88" fill="rgba(34,197,94,0.22)" stroke="#E2B969"/>
+                                <path d="M100 86 C92 60 108 60 100 86" fill="rgba(34,197,94,0.25)" stroke="#E2B969"/>
+                                <!-- Sacred Coconut (श्रीफळ) -->
+                                <ellipse cx="100" cy="84" rx="14" ry="17" fill="rgba(180,83,9,0.45)" stroke="#FBE8B6"/>
+                                <!-- Mangal Kalash Pot -->
+                                <path d="M82 96 L118 96 L114 104 C128 112 130 142 114 156 L86 156 C70 142 72 112 86 104 Z" fill="rgba(245,158,11,0.22)" stroke="#F59E0B" stroke-width="2"/>
+                                <!-- Auspicious Swastika on Kalash -->
+                                <path d="M100 118 L100 138 M90 128 L110 128 M100 118 L108 118 M110 128 L110 136 M100 138 L92 138 M90 128 L90 120" stroke="#FBE8B6" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                            <p class="font-marathiDisplay text-xl text-champagneLight mt-2">आपले स्नेहाभिलाषी</p>
+                            <p class="text-sm text-creamSilk/85 mt-1">समस्त अलगेरा व जाधव परिवार</p>
+                            <p class="en-sub text-[11px] font-sans text-templeGold/80 mt-2 tracking-wider uppercase">Ambernath &bull; Poladpur (Raigad)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: INTERACTIVE RSVP & BLESSINGS (आपली उपस्थिती व शुभाशीर्वाद) -->
+            <section id="rsvp" class="min-h-screen w-full flex items-center justify-center px-4 py-24">
+                <div class="interactive-ui max-w-xl w-full mx-auto glass-peshwai rounded-3xl p-7 sm:p-10">
+                    <div class="text-center mb-7">
+                        <p class="text-xs sm:text-sm text-haldiGold font-semibold">॥ अगत्य येण्याचे करावे ॥</p>
+                        <h2 class="font-marathiDisplay text-3xl sm:text-4xl text-creamSilk mt-1">आपली उपस्थिती व शुभाशीर्वाद</h2>
+                        <p class="en-sub font-editorial italic text-lg text-champagneLight mt-1">Kindly Confirm Your Presence &amp; Send Blessings</p>
+                    </div>
+
+                    <form id="rsvp-form" onsubmit="handleRSVPSubmit(event)" class="space-y-5">
+                        <div>
+                            <label class="block text-xs sm:text-sm text-champagneLight mb-1.5">आपले पूर्ण नाव <span class="en-sub font-sans text-[11px] text-templeGold/80">(Full Name)</span> *</label>
+                            <input type="text" id="rsvp-name" required placeholder="उदा. श्री. राजेंद्र पाटील सहपरिवार" class="w-full bg-black/45 border border-templeGold/35 rounded-xl px-4 py-3 text-sm text-creamSilk placeholder-creamSilk/40 focus:outline-none focus:border-haldiGold transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm text-champagneLight mb-1.5">विवाह सोहळ्यास उपस्थिती <span class="en-sub font-sans text-[11px] text-templeGold/80">(Attendance)</span> *</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="attendance" value="accept" checked class="peer sr-only">
+                                    <div class="text-center py-3 px-3 rounded-xl border border-templeGold/35 bg-black/35 text-xs sm:text-sm text-creamSilk/85 peer-checked:bg-haldiGold peer-checked:text-royalMaroon peer-checked:font-bold transition">
+                                        आनंदाने उपस्थित राहू
+                                        <span class="en-sub block text-[10px] font-sans uppercase mt-0.5">Joyfully Attending</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="attendance" value="blessing" class="peer sr-only">
+                                    <div class="text-center py-3 px-3 rounded-xl border border-templeGold/35 bg-black/35 text-xs sm:text-sm text-creamSilk/85 peer-checked:bg-haldiGold peer-checked:text-royalMaroon peer-checked:font-bold transition">
+                                        मनःपूर्वक शुभाशीर्वाद
+                                        <span class="en-sub block text-[10px] font-sans uppercase mt-0.5">Sending Blessings</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs sm:text-sm text-champagneLight mb-1.5">कुटुंबातील सदस्य <span class="en-sub font-sans text-[10px] text-templeGold/80">(Guests)</span></label>
+                                <select id="rsvp-guests" class="w-full bg-black/55 border border-templeGold/35 rounded-xl px-4 py-3 text-sm text-creamSilk focus:outline-none focus:border-haldiGold">
+                                    <option value="1">१ सदस्य (1 Guest)</option>
+                                    <option value="2" selected>२ सदस्य (2 Guests)</option>
+                                    <option value="3">३ सदस्य (3 Guests)</option>
+                                    <option value="4">४+ सहपरिवार (Family)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs sm:text-sm text-champagneLight mb-1.5">समारंभ उपस्थिती <span class="en-sub font-sans text-[10px] text-templeGold/80">(Ceremony)</span></label>
+                                <select id="rsvp-event" class="w-full bg-black/55 border border-templeGold/35 rounded-xl px-4 py-3 text-sm text-creamSilk focus:outline-none focus:border-haldiGold">
+                                    <option value="दोन्ही सोहळे (Haldi & Wedding)">हळदी व विवाह दोन्ही</option>
+                                    <option value="फक्त शुभ विवाह (Wedding Only)">फक्त शुभ विवाह सोहळा</option>
+                                    <option value="फक्त हळदी समारंभ (Haldi Only)">फक्त हळदी समारंभ</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm text-champagneLight mb-1.5">वधू-वरांसाठी शुभाशीर्वाद <span class="en-sub font-sans text-[11px] text-templeGold/80">(Blessings &amp; Wishes)</span></label>
+                            <textarea id="rsvp-note" rows="3" placeholder="चि.सौ.का. सृष्टी व चि. तन्मय यांना शुभेच्छा संदेश..." class="w-full bg-black/45 border border-templeGold/35 rounded-xl px-4 py-3 text-sm text-creamSilk placeholder-creamSilk/40 focus:outline-none focus:border-haldiGold transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-royal w-full py-4 rounded-full text-sm sm:text-base cursor-pointer mt-2">
+                            शुभेच्छा व नोंदणी पाठवा <span class="en-sub text-xs font-sans uppercase ml-1">(Confirm RSVP)</span>
+                        </button>
+                    </form>
+
+                    <!-- Confirmation Card (Shown on Submit) -->
+                    <div id="rsvp-confirmation" class="hidden text-center py-6 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-haldiGold/20 border border-haldiGold mx-auto flex items-center justify-center text-champagneLight">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <h3 class="font-marathiDisplay text-2xl sm:text-3xl text-gold-gradient">मनःपूर्वक धन्यवाद, <span id="confirmed-guest-name">अतिथी</span>!</h3>
+                        <p class="text-sm sm:text-base text-creamSilk/90 leading-relaxed">
+                            आपली नोंदणी व शुभाशीर्वाद <strong class="text-champagneLight">समस्त अलगेरा परिवारास</strong> प्राप्त झाले आहेत. आपली उपस्थिती आमच्या आनंदात भर घालेल!
+                        </p>
+                        <button onclick="resetRSVP()" class="text-xs text-haldiGold underline hover:text-champagneLight pt-2 cursor-pointer">
+                            माहिती बदला (Update Response)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="interactive-ui py-10 text-center text-xs text-creamSilk/70 border-t border-templeGold/20 bg-black/45 backdrop-blur-md px-4">
+                <p class="font-marathiDisplay text-xl text-champagneLight mb-1" id="footer-names">चि.सौ.का. सृष्टी व चि. तन्मय</p>
+                <p class="text-sm text-templeGold mb-2">निमंत्रक: समस्त अलगेरा परिवार &bull; अंबरनाथ (पूर्व)</p>
+                <p class="en-sub font-sans tracking-widest uppercase text-[10px] text-creamSilk/50">Crafted in Interactive 3D &bull; Marathi Royal Wedding Studio</p>
+            </footer>
+        </div>
+    </main>
+
+    <!-- CLIENT LIVE CUSTOMIZER MODAL (Pre-filled with Srushti & Tanmay's Exact Details) -->
+    <div id="customizer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-peshwai max-w-md w-full rounded-3xl p-6 sm:p-8 relative border-templeGold/60 max-h-[90vh] overflow-y-auto">
+            <button onclick="toggleCustomizerModal()" class="absolute top-5 right-5 text-creamSilk/70 hover:text-champagneLight cursor-pointer">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <span class="text-[10px] font-sans tracking-[0.22em] uppercase text-haldiGold bg-haldiGold/10 px-3 py-1 rounded-full border border-haldiGold/30">Agency Studio Mode</span>
+            <h3 class="font-marathiDisplay text-2xl text-creamSilk mt-3">Client Demo Customizer</h3>
+            <p class="text-xs font-sans text-creamSilk/70 mt-1 mb-5">Customize names, date &amp; venue live for client presentations.</p>
+
+            <div class="space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] text-champagneLight mb-1">वधूचे नाव (Bride)</label>
+                        <input type="text" id="edit-bride" value="चि.सौ.का. सृष्टी" class="w-full bg-black/50 border border-templeGold/35 rounded-xl px-3 py-2 text-sm text-creamSilk focus:outline-none focus:border-haldiGold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-champagneLight mb-1">वराचे नाव (Groom)</label>
+                        <input type="text" id="edit-groom" value="चि. तन्मय" class="w-full bg-black/50 border border-templeGold/35 rounded-xl px-3 py-2 text-sm text-creamSilk focus:outline-none focus:border-haldiGold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-champagneLight mb-1">विवाह तारीख (Wedding Date)</label>
+                    <input type="date" id="edit-date" value="2026-12-28" class="w-full bg-black/50 border border-templeGold/35 rounded-xl px-3 py-2 text-sm text-creamSilk focus:outline-none focus:border-haldiGold">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-champagneLight mb-1">विवाहस्थळ (Venue Name)</label>
+                    <input type="text" id="edit-venue" value="स्वानंद मॅरेज हॉल" class="w-full bg-black/50 border border-templeGold/35 rounded-xl px-3 py-2 text-sm text-creamSilk focus:outline-none focus:border-haldiGold">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-champagneLight mb-1">पत्ता / शहर (Address)</label>
+                    <input type="text" id="edit-city" value="बि-कॅबीन रोड, अंबरनाथ (पूर्व)" class="w-full bg-black/50 border border-templeGold/35 rounded-xl px-3 py-2 text-sm text-creamSilk focus:outline-none focus:border-haldiGold">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-champagneLight mb-1">निमंत्रक (Hosts)</label>
+                    <input type="text" id="edit-hosts" value="समस्त अलगेरा परिवार" class="w-full bg-black/50 border border-templeGold/35 rounded-xl px-3 py-2 text-sm text-creamSilk focus:outline-none focus:border-haldiGold">
+                </div>
+
+                <button onclick="applyClientCustomization()" class="btn-royal w-full py-3.5 rounded-full text-xs sm:text-sm cursor-pointer mt-2">
+                    बदल लागू करा (Update 3D Invitation)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (Replaces alert()) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 glass-peshwai px-5 py-3.5 rounded-2xl border-haldiGold/70 text-xs sm:text-sm text-champagneLight shadow-2xl transform translate-y-24 opacity-0 transition-all duration-500 pointer-events-none flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-haldiGold animate-ping"></span>
+        <span id="toast-message">शुभ विवाह निमंत्रणात स्वागत!</span>
+    </div>
+
+    <!-- Synced Marathi Wedding Song & Mangalashtak Lyrics Ticker -->
+    <div id="lyrics-ticker" class="fixed bottom-16 lg:bottom-6 left-1/2 -translate-x-1/2 z-30 glass-peshwai px-5 py-2 rounded-full border-templeGold/50 text-xs sm:text-sm text-champagneLight shadow-xl opacity-0 pointer-events-none transition-opacity duration-500 max-w-[92vw] truncate text-center">
+        <span class="text-haldiGold mr-1.5">&#9835;</span>
+        <span id="lyrics-text">॥ स्वस्ति श्री गणनायकं गजमुखं मोरेश्वरं सिद्धीदम् ॥ शुभमंगल सावधान !!</span>
+    </div>
+
+    <!-- APPLICATION LOGIC, THREE.JS 3D ENGINE & MARATHI MANGALASHTAK SYNTHESIZER -->
+    <script>
+        /**
+         * ============================================================================
+         * 1. GLOBAL STATE & CLIENT DATA (Srushti & Tanmay - Ambernath)
+         * ============================================================================
+         */
+        const weddingState = {
+            bride: 'चि.सौ.का. सृष्टी',
+            groom: 'चि. तन्मय',
+            dateISO: '2026-12-28T12:20:00+05:30',
+            displayDateMarathi: 'सोमवार दि. २८/१२/२०२६ • दु. १२ वा. २० मि.',
+            venue: 'स्वानंद मॅरेज हॉल',
+            city: 'बि-कॅबीन रोड, अंबरनाथ (पूर्व)',
+            hosts: 'समस्त अलगेरा परिवार',
+            envelopeOpened: false,
+            audioPlaying: false,
+            marathiOnly: false,
+            scrollProgress: 0,
+            pointer: new THREE.Vector2(0, 0),
+            targetPointer: new THREE.Vector2(0, 0)
+        };
+
+        /**
+         * ============================================================================
+         * 2. PROCEDURAL CANVAS TEXTURES (High-DPI Rajmudra Seal & Marathi Card)
+         * ============================================================================
+         */
+        function createRajmudraSealTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            // Metallic Temple Gold Base
+            const grad = ctx.createRadialGradient(210, 190, 20, 256, 256, 250);
+            grad.addColorStop(0, '#FFF3C4');
+            grad.addColorStop(0.45, '#F59E0B');
+            grad.addColorStop(0.85, '#B45309');
+            grad.addColorStop(1, '#78350F');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Concentric Ornamental Rings
+            ctx.strokeStyle = '#3B0714';
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.arc(256, 256, 215, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#FFFBEB';
+            ctx.lineWidth = 4;
+            ctx.setLineDash([12, 8]);
+            ctx.beginPath();
+            ctx.arc(256, 256, 195, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Sacred Swastika Emblem in Center
+            ctx.strokeStyle = '#3B0714';
+            ctx.lineWidth = 18;
+            ctx.lineCap = 'round';
+            const cx = 256, cy = 248, arm = 58;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - arm);
+            ctx.lineTo(cx, cy + arm);
+            ctx.moveTo(cx - arm, cy);
+            ctx.lineTo(cx + arm, cy);
+            // Four hooks
+            ctx.moveTo(cx, cy - arm);
+            ctx.lineTo(cx + arm * 0.75, cy - arm);
+            ctx.moveTo(cx + arm, cy);
+            ctx.lineTo(cx + arm, cy + arm * 0.75);
+            ctx.moveTo(cx, cy + arm);
+            ctx.lineTo(cx - arm * 0.75, cy + arm);
+            ctx.moveTo(cx - arm, cy);
+            ctx.lineTo(cx - arm, cy - arm * 0.75);
+            ctx.stroke();
+
+            // Four Sacred Dots
+            ctx.fillStyle = '#B91C1C';
+            const dOff = 28;
+            [[cx - dOff, cy - dOff], [cx + dOff, cy - dOff], [cx - dOff, cy + dOff], [cx + dOff, cy + dOff]].forEach(([dx, dy]) => {
+                ctx.beginPath();
+                ctx.arc(dx, dy, 8, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Bottom Invocation Text
+            ctx.fillStyle = '#3B0714';
+            ctx.font = 'bold 30px "Noto Serif Devanagari", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('॥ श्री गणेशाय नमः ॥', 256, 392);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 4;
+            return tex;
+        }
+
+        function createMarathiCardTexture(bride, groom, dateStr, venue, city) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024;
+            canvas.height = 1440;
+            const ctx = canvas.getContext('2d');
+
+            // Royal Cream Silk Parchment Background
+            const bgGrad = ctx.createLinearGradient(0, 0, 1024, 1440);
+            bgGrad.addColorStop(0, '#FFFDF7');
+            bgGrad.addColorStop(0.5, '#FDF4E3');
+            bgGrad.addColorStop(1, '#F8E7C9');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 1024, 1440);
+
+            // Outer Paithani Crimson & Gold Border
+            ctx.strokeStyle = '#6B0F26';
+            ctx.lineWidth = 22;
+            ctx.strokeRect(32, 32, 960, 1376);
+
+            ctx.strokeStyle = '#D97706';
+            ctx.lineWidth = 5;
+            ctx.strokeRect(56, 56, 912, 1328);
+
+            // Corner Lotus Flourishes
+            const corners = [[76, 76], [948, 76], [76, 1364], [948, 1364]];
+            ctx.fillStyle = '#B45309';
+            corners.forEach(([x, y]) => {
+                ctx.beginPath();
+                ctx.arc(x, y, 16, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.textAlign = 'center';
+
+            // Top Invocation
+            ctx.fillStyle = '#991B1B';
+            ctx.font = 'bold 34px "Noto Serif Devanagari", serif';
+            ctx.fillText('॥ श्री गणेशाय नमः ॥   •   कुर्यात् सदा मंगलम् !!', 512, 155);
+
+            // Divider
+            ctx.strokeStyle = '#D97706';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(260, 195);
+            ctx.lineTo(764, 195);
+            ctx.stroke();
+
+            // Shubh Vivah Sohala Heading
+            ctx.fillStyle = '#B45309';
+            ctx.font = 'bold 46px "Rozha One", "Noto Serif Devanagari", serif';
+            ctx.fillText('॥ शुभ विवाह सोहळा ॥', 512, 275);
+
+            // Bride Name
+            ctx.fillStyle = '#4A0818';
+            ctx.font = 'bold 78px "Rozha One", "Noto Serif Devanagari", serif';
+            ctx.fillText(bride, 512, 415);
+
+            // Decorative 'व' (Weds)
+            ctx.fillStyle = '#D97706';
+            ctx.font = 'bold 54px "Noto Serif Devanagari", serif';
+            ctx.fillText('व', 512, 505);
+
+            // Groom Name
+            ctx.fillStyle = '#4A0818';
+            ctx.font = 'bold 78px "Rozha One", "Noto Serif Devanagari", serif';
+            ctx.fillText(groom, 512, 605);
+
+            // Ornamental Line
+            ctx.beginPath();
+            ctx.moveTo(220, 675);
+            ctx.lineTo(804, 675);
+            ctx.stroke();
+
+            // Panchang & Muhurat Details
+            ctx.fillStyle = '#3B0714';
+            ctx.font = '600 32px "Noto Serif Devanagari", serif';
+            ctx.fillText('मिती मार्गशीर्ष कृ. पंचमी शके १९४८', 512, 755);
+
+            ctx.fillStyle = '#991B1B';
+            ctx.font = 'bold 36px "Noto Serif Devanagari", serif';
+            ctx.fillText(dateStr, 512, 815);
+
+            // Haldi Summary
+            ctx.fillStyle = '#78350F';
+            ctx.font = '600 30px "Noto Serif Devanagari", serif';
+            ctx.fillText('हळदी समारंभ: रविवारी २७/१२/२०२६ सायं. ६.३० वा.', 512, 910);
+
+            // Venue Block
+            ctx.fillStyle = '#4A0818';
+            ctx.font = 'bold 34px "Noto Serif Devanagari", serif';
+            ctx.fillText('विवाहस्थळ:', 512, 1015);
+
+            ctx.fillStyle = '#991B1B';
+            ctx.font = 'bold 44px "Rozha One", "Noto Serif Devanagari", serif';
+            ctx.fillText(venue, 512, 1075);
+
+            ctx.fillStyle = '#3B0714';
+            ctx.font = '600 32px "Noto Serif Devanagari", serif';
+            ctx.fillText(city, 512, 1130);
+
+            // Hosts (Nimantrak)
+            ctx.fillStyle = '#B45309';
+            ctx.font = 'bold 34px "Noto Serif Devanagari", serif';
+            ctx.fillText('निमंत्रक: ' + weddingState.hosts, 512, 1255);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 4;
+            return tex;
+        }
+
+        /**
+         * ============================================================================
+         * 3. THREE.JS 3D MARATHI ROYAL SANCTUARY ENGINE
+         * ============================================================================
+         */
+        let scene, camera, renderer, clock;
+        let envelopeGroup, topFlapPivot, waxSealMesh, innerCardMesh;
+        let mandapGroup, kalashGroup, goldDustPoints, petalParticles = [];
+        let raycaster;
+        let envelopeOpenProgress = 0;
+
+        function initThreeScene() {
+            const container = document.getElementById('webgl-container');
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x1E030A, 0.032);
+
+            camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.set(0, 0.35, 9.2);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.2;
+            container.appendChild(renderer.domElement);
+
+            clock = new THREE.Clock();
+            raycaster = new THREE.Raycaster();
+
+            // 1. Warm Temple Lighting
+            const ambientLight = new THREE.AmbientLight(0xFFE8C2, 0.85);
+            scene.add(ambientLight);
+
+            const keyLight = new THREE.PointLight(0xFBBF24, 2.2, 30);
+            keyLight.position.set(3.5, 4.5, 7);
+            scene.add(keyLight);
+
+            const rimLight = new THREE.PointLight(0xF43F5E, 1.5, 28);
+            rimLight.position.set(-4.5, -2.5, 5);
+            scene.add(rimLight);
+
+            const sanctumGlow = new THREE.PointLight(0xF59E0B, 2.5, 26);
+            sanctumGlow.position.set(0, 2.2, -5.5);
+            scene.add(sanctumGlow);
+
+            // 2. Build Interactive 3D Paithani Envelope + Rajmudra Seal
+            buildRoyalEnvelope();
+
+            // 3. Build 3D Temple Mandap, Mangal Kalash & Brass Samai Lamps
+            buildMarathiMandapAndKalash();
+
+            // 4. Build Golden Akshata Dust & Falling Marigold/Kumkum Petals
+            buildAtmosphereParticles();
+
+            // Refresh 3D card & seal textures after Devanagari web fonts load
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    if (innerCardMesh) {
+                        innerCardMesh.material.map = createMarathiCardTexture(
+                            weddingState.bride,
+                            weddingState.groom,
+                            weddingState.displayDateMarathi,
+                            weddingState.venue,
+                            weddingState.city
+                        );
+                        innerCardMesh.material.needsUpdate = true;
+                    }
+                    if (waxSealMesh) {
+                        waxSealMesh.material.map = createRajmudraSealTexture();
+                        waxSealMesh.material.needsUpdate = true;
+                    }
+                });
+            }
+
+            // Event Listeners
+            window.addEventListener('resize', onWindowResize);
+            window.addEventListener('mousemove', onPointerMove);
+            window.addEventListener('touchmove', onTouchMove, { passive: true });
+            window.addEventListener('click', onCanvasClick);
+            window.addEventListener('scroll', onWindowScroll, { passive: true });
+        }
+
+        function buildRoyalEnvelope() {
+            envelopeGroup = new THREE.Group();
+            envelopeGroup.position.set(0, 0.25, 2.4);
+            scene.add(envelopeGroup);
+
+            const paithaniMat = new THREE.MeshStandardMaterial({
+                color: 0x58091D,
+                roughness: 0.42,
+                metalness: 0.22
+            });
+
+            const antiqueGoldMat = new THREE.MeshStandardMaterial({
+                color: 0xE2B969,
+                roughness: 0.25,
+                metalness: 0.85
+            });
+
+            // Envelope Back Body
+            const backGeo = new THREE.BoxGeometry(3.4, 2.25, 0.08);
+            const backMesh = new THREE.Mesh(backGeo, paithaniMat);
+            envelopeGroup.add(backMesh);
+
+            // Gold Trim Frame
+            const frameGeo = new THREE.BoxGeometry(3.52, 2.37, 0.05);
+            const frameMesh = new THREE.Mesh(frameGeo, antiqueGoldMat);
+            frameMesh.position.z = -0.02;
+            envelopeGroup.add(frameMesh);
+
+            // Inner 3D Marathi Wedding Card
+            const cardTex = createMarathiCardTexture(
+                weddingState.bride,
+                weddingState.groom,
+                weddingState.displayDateMarathi,
+                weddingState.venue,
+                weddingState.city
+            );
+            const cardMat = new THREE.MeshStandardMaterial({
+                map: cardTex,
+                roughness: 0.35,
+                metalness: 0.08
+            });
+            const cardGeo = new THREE.BoxGeometry(3.05, 4.15, 0.03);
+            innerCardMesh = new THREE.Mesh(cardGeo, cardMat);
+            innerCardMesh.position.set(0, 0.1, 0.03);
+            innerCardMesh.scale.set(0.95, 0.48, 1);
+            envelopeGroup.add(innerCardMesh);
+
+            // Front Pocket Panel
+            const pocketShape = new THREE.Shape();
+            pocketShape.moveTo(-1.7, -1.125);
+            pocketShape.lineTo(1.7, -1.125);
+            pocketShape.lineTo(1.7, 0.42);
+            pocketShape.lineTo(0, -0.2);
+            pocketShape.lineTo(-1.7, 0.42);
+            pocketShape.closePath();
+
+            const pocketGeo = new THREE.ExtrudeGeometry(pocketShape, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01 });
+            const pocketMesh = new THREE.Mesh(pocketGeo, paithaniMat);
+            pocketMesh.position.z = 0.05;
+            envelopeGroup.add(pocketMesh);
+
+            // Top Triangular Flap Pivot
+            topFlapPivot = new THREE.Group();
+            topFlapPivot.position.set(0, 1.125, 0.09);
+            envelopeGroup.add(topFlapPivot);
+
+            const flapShape = new THREE.Shape();
+            flapShape.moveTo(-1.7, 0);
+            flapShape.lineTo(1.7, 0);
+            flapShape.lineTo(0, -1.22);
+            flapShape.closePath();
+
+            const flapGeo = new THREE.ExtrudeGeometry(flapShape, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01 });
+            const flapMesh = new THREE.Mesh(flapGeo, paithaniMat);
+            topFlapPivot.add(flapMesh);
+
+            // Sacred Golden Rajmudra / Swastika Seal on Flap Tip
+            const sealTex = createRajmudraSealTexture();
+            const sealGeo = new THREE.CylinderGeometry(0.42, 0.44, 0.08, 36);
+            sealGeo.rotateX(Math.PI / 2);
+            const sealMat = new THREE.MeshStandardMaterial({
+                map: sealTex,
+                roughness: 0.25,
+                metalness: 0.72
+            });
+            waxSealMesh = new THREE.Mesh(sealGeo, sealMat);
+            waxSealMesh.position.set(0, -1.08, 0.06);
+            topFlapPivot.add(waxSealMesh);
+        }
+
+        function buildMarathiMandapAndKalash() {
+            mandapGroup = new THREE.Group();
+            mandapGroup.position.set(0, -0.2, -6.5);
+            scene.add(mandapGroup);
+
+            const goldMat = new THREE.MeshStandardMaterial({
+                color: 0xE2B969,
+                roughness: 0.25,
+                metalness: 0.88
+            });
+
+            const crimsonPillarMat = new THREE.MeshStandardMaterial({
+                color: 0x6B0F26,
+                roughness: 0.4,
+                metalness: 0.3
+            });
+
+            // Twin Carved Mandap Pillars
+            [-3.2, 3.2].forEach(xPos => {
+                const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 6.2, 20), crimsonPillarMat);
+                pillar.position.set(xPos, 0.4, 0);
+                mandapGroup.add(pillar);
+
+                // Golden Pillar Rings
+                [-2.2, 0.4, 3.1].forEach(yRing => {
+                    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.06, 12, 24), goldMat);
+                    ring.rotation.x = Math.PI / 2;
+                    ring.position.set(xPos, yRing, 0);
+                    mandapGroup.add(ring);
+                });
+            });
+
+            // Ornate Temple Arch Toran
+            const archTorus = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.14, 16, 48, Math.PI), goldMat);
+            archTorus.position.set(0, 3.4, 0);
+            mandapGroup.add(archTorus);
+
+            // Floating Sacred Mangal Kalash Centerpiece
+            kalashGroup = new THREE.Group();
+            kalashGroup.position.set(0, 1.35, 0.6);
+            mandapGroup.add(kalashGroup);
+
+            // Kalash Copper-Gold Pot
+            const potGeo = new THREE.SphereGeometry(0.62, 28, 24);
+            potGeo.scale(1, 0.92, 1);
+            const potMesh = new THREE.Mesh(potGeo, goldMat);
+            kalashGroup.add(potMesh);
+
+            const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.28, 0.35, 24), goldMat);
+            neckMesh.position.y = 0.56;
+            kalashGroup.add(neckMesh);
+
+            // Sacred Coconut (Shrifal)
+            const coconutMat = new THREE.MeshStandardMaterial({ color: 0x78350F, roughness: 0.7 });
+            const coconutMesh = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 20), coconutMat);
+            coconutMesh.scale.set(0.92, 1.18, 0.92);
+            coconutMesh.position.y = 0.88;
+            kalashGroup.add(coconutMesh);
+
+            // Mango Leaves Ring around Kalash
+            const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803D, roughness: 0.45 });
+            for (let i = 0; i < 7; i++) {
+                const angle = (i / 7) * Math.PI * 2;
+                const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.55, 8), leafMat);
+                leaf.position.set(Math.cos(angle) * 0.42, 0.78, Math.sin(angle) * 0.42);
+                leaf.rotation.z = -Math.cos(angle) * 0.65;
+                leaf.rotation.x = Math.sin(angle) * 0.65;
+                kalashGroup.add(leaf);
+            }
+
+            // Twin Brass Samai Lamps
+            [-2.15, 2.15].forEach(lx => {
+                const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.28, 1.9, 16), goldMat);
+                stand.position.set(lx, -1.35, 0.4);
+                mandapGroup.add(stand);
+
+                const flameMat = new THREE.MeshBasicMaterial({ color: 0xFDE047 });
+                const flame = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), flameMat);
+                flame.scale.set(0.75, 1.45, 0.75);
+                flame.position.set(lx, -0.32, 0.4);
+                mandapGroup.add(flame);
+            });
+        }
+
+        function buildAtmosphereParticles() {
+            // Golden Akshata Bokeh Dust
+            const dustCount = 260;
+            const dustPositions = new Float32Array(dustCount * 3);
+            for (let i = 0; i < dustCount * 3; i += 3) {
+                dustPositions[i] = (Math.random() - 0.5) * 18;
+                dustPositions[i + 1] = (Math.random() - 0.5) * 14;
+                dustPositions[i + 2] = (Math.random() - 0.5) * 18;
+            }
+            const dustGeo = new THREE.BufferGeometry();
+            dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+            const dustMat = new THREE.PointsMaterial({
+                color: 0xFBE8B6,
+                size: 0.065,
+                transparent: true,
+                opacity: 0.75
+            });
+            goldDustPoints = new THREE.Points(dustGeo, dustMat);
+            scene.add(goldDustPoints);
+
+            // Falling Marigold (Zendu) & Kumkum Rose Petals
+            const petalGeo = new THREE.CircleGeometry(0.09, 6);
+            const marigoldMat = new THREE.MeshBasicMaterial({ color: 0xF59E0B, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
+            const kumkumMat = new THREE.MeshBasicMaterial({ color: 0xE11D48, side: THREE.DoubleSide, transparent: true, opacity: 0.82 });
+
+            for (let i = 0; i < 65; i++) {
+                const mesh = new THREE.Mesh(petalGeo, i % 2 === 0 ? marigoldMat : kumkumMat);
+                mesh.position.set(
+                    (Math.random() - 0.5) * 14,
+                    Math.random() * 10 - 2,
+                    (Math.random() - 0.5) * 12
+                );
+                mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+                mesh.userData = {
+                    fallSpeed: 0.008 + Math.random() * 0.012,
+                    swaySpeed: 0.8 + Math.random() * 1.4,
+                    swayOffset: Math.random() * Math.PI * 2
+                };
+                scene.add(mesh);
+                petalParticles.push(mesh);
+            }
+        }
+
+        function onWindowResize() {
+            if (!camera || !renderer) return;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function onPointerMove(e) {
+            weddingState.targetPointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+            weddingState.targetPointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        }
+
+        function onTouchMove(e) {
+            if (e.touches && e.touches.length > 0) {
+                weddingState.targetPointer.x = (e.touches[0].clientX / window.innerWidth) * 2 - 1;
+                weddingState.targetPointer.y = -(e.touches[0].clientY / window.innerHeight) * 2 + 1;
+            }
+        }
+
+        function onCanvasClick(e) {
+            if (weddingState.envelopeOpened) return;
+            const mouse = new THREE.Vector2(
+                (e.clientX / window.innerWidth) * 2 - 1,
+                -(e.clientY / window.innerHeight) * 2 + 1
+            );
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(envelopeGroup.children, true);
+            if (intersects.length > 0) {
+                openRoyalInvitation();
+            }
+        }
+
+        function onWindowScroll() {
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            weddingState.scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsed = clock.getElapsedTime();
+
+            // Smooth pointer parallax
+            weddingState.pointer.lerp(weddingState.targetPointer, 0.06);
+
+            // Envelope floating & opening animation
+            if (envelopeGroup) {
+                if (!weddingState.envelopeOpened) {
+                    envelopeGroup.position.y = 0.25 + Math.sin(elapsed * 1.8) * 0.08;
+                    envelopeGroup.rotation.y = weddingState.pointer.x * 0.28 + Math.sin(elapsed * 0.8) * 0.06;
+                    envelopeGroup.rotation.x = -weddingState.pointer.y * 0.18;
+                } else {
+                    envelopeOpenProgress = Math.min(1, envelopeOpenProgress + 0.022);
+                    const ease = 1 - Math.pow(1 - envelopeOpenProgress, 3);
+
+                    // Swing flap open
+                    topFlapPivot.rotation.x = -Math.PI * 0.92 * ease;
+                    waxSealMesh.visible = ease < 0.45;
+
+                    // Slide Marathi invitation card upward & expand
+                    innerCardMesh.position.y = 0.1 + 1.45 * ease;
+                    innerCardMesh.position.z = 0.03 + 0.35 * ease;
+                    const targetScaleY = 0.48 + 0.52 * ease;
+                    innerCardMesh.scale.set(0.95 + 0.05 * ease, targetScaleY, 1);
+
+                    // Gently shift envelope aside as user scrolls deeper
+                    const scrollOffset = weddingState.scrollProgress;
+                    envelopeGroup.position.y = 0.25 - scrollOffset * 4.5;
+                    envelopeGroup.rotation.y = weddingState.pointer.x * 0.15;
+                }
+            }
+
+            // Camera choreography based on envelope open & scroll progress
+            if (weddingState.envelopeOpened) {
+                const targetZ = 7.4 - weddingState.scrollProgress * 7.8;
+                const targetY = 0.65 + weddingState.scrollProgress * 0.55;
+                camera.position.z += (targetZ - camera.position.z) * 0.05;
+                camera.position.y += (targetY - camera.position.y) * 0.05;
+                camera.position.x += (weddingState.pointer.x * 0.65 - camera.position.x) * 0.05;
+                camera.lookAt(0, 0.4, -3.5);
+            }
+
+            // Rotate Mangal Kalash gently
+            if (kalashGroup) {
+                kalashGroup.rotation.y = elapsed * 0.45;
+                kalashGroup.position.y = 1.35 + Math.sin(elapsed * 2) * 0.06;
+            }
+
+            // Golden dust slow drift
+            if (goldDustPoints) {
+                goldDustPoints.rotation.y = elapsed * 0.03;
+            }
+
+            // Falling Marigold & Kumkum Petals
+            petalParticles.forEach(petal => {
+                petal.position.y -= petal.userData.fallSpeed;
+                petal.position.x += Math.sin(elapsed * petal.userData.swaySpeed + petal.userData.swayOffset) * 0.005;
+                petal.rotation.x += 0.015;
+                petal.rotation.y += 0.02;
+                if (petal.position.y < -4.5) {
+                    petal.position.y = 7.5;
+                }
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        /**
+         * ============================================================================
+         * 4. UI INTERACTION FLOW (Unveil Envelope, Navigation, Bilingual Toggle)
+         * ============================================================================
+         */
+        function openRoyalInvitation() {
+            if (!weddingState.envelopeOpened) {
+                weddingState.envelopeOpened = true;
+
+                // Reveal invitation body & navigation
+                const bodyEl = document.getElementById('invitation-body');
+                bodyEl.classList.remove('hidden');
+
+                document.getElementById('open-invitation-btn').classList.add('hidden');
+                document.getElementById('scroll-down-btn').classList.remove('hidden');
+                document.getElementById('envelope-hint').style.opacity = '0';
+
+                const deskNav = document.getElementById('desktop-nav');
+                deskNav.classList.remove('opacity-0', 'pointer-events-none');
+
+                const mobNav = document.getElementById('mobile-nav');
+                mobNav.classList.remove('opacity-0', 'pointer-events-none');
+
+                // Automatically begin hosted Marathi wedding song (or fallback synth)
+                if (!weddingState.audioPlaying) {
+                    startMarathiMusic(true);
+                }
+
+                showToast('॥ शुभमंगल सावधान ॥ सृष्टी व तन्मय यांच्या विवाह सोहळ्यात स्वागत!');
+            } else {
+                scrollToSection('couple');
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            const el = document.getElementById(sectionId);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function toggleLanguageMode() {
+            weddingState.marathiOnly = !weddingState.marathiOnly;
+            document.body.classList.toggle('marathi-only', weddingState.marathiOnly);
+            document.getElementById('lang-label').textContent = weddingState.marathiOnly ? 'फक्त मराठी' : 'मराठी + Eng';
+        }
+
+        /**
+         * ============================================================================
+         * 5. MARATHI WEDDING JUKEBOX (Hosted MP3 + Mangalashtak Synth + Custom Upload)
+         *    Default : Hosted Marathi Wedding Song (./assets/marathi-wedding-song.mp3)
+         *    Track 0 : मंगलाष्टक (शुभमंगल सावधान) — Swasti Shri Gananayakam
+         *    Track 1 : नववधू प्रिया मी बावरते (पारंपरिक लग्नगीत)
+         *    Track 2 : सप्तपदी व वरात — सनई-चौघडा
+         *    Custom  : Visitor/Admin uploaded MP3/Audio file
+         * ============================================================================
+         */
+        let audioCtx = null;
+        let musicLoopTimer = null;
+        let tanpuraOsc1 = null;
+        let tanpuraOsc2 = null;
+        let tanpuraGain = null;
+        let currentMode = 'hosted'; // 'hosted' | 'synth' | 'custom'
+        let currentTrackIndex = 0;
+        let customAudioElement = null;
+        let customAudioName = '';
+        let hostedSongName = 'शुभमंगल सावधान';
+
+        const marathiWeddingTracks = [
+            {
+                id: 0,
+                shortTitle: 'मंगलाष्टक',
+                fullTitle: '२. मंगलाष्टक (शुभमंगल सावधान)',
+                tempoMs: 530,
+                instrument: 'shehnai',
+                lyrics: [
+                    '॥ स्वस्ति श्री गणनायकं गजमुखं मोरेश्वरं सिद्धीदम् ॥',
+                    '॥ लक्ष्मीनारायण जोडी शोभते... तदेव लग्नं सुदिनं तदेव ॥',
+                    '॥ गंगा सिंधू सरस्वती च यमुना गोदावरी नर्मदा ॥',
+                    '॥ कुर्यात् सदा मंगलम्... शुभमंगल सावधान !! ॥'
+                ],
+                notes: [
+                    { f: 293.66, d: 0.65 }, { f: 369.99, d: 0.65 }, { f: 440.00, d: 0.75 }, { f: 493.88, d: 0.85 },
+                    { f: 587.33, d: 1.25 }, { f: 587.33, d: 0.65 }, { f: 659.25, d: 0.85 }, { f: 587.33, d: 0.85 },
+                    { f: 493.88, d: 0.85 }, { f: 440.00, d: 0.75 }, { f: 493.88, d: 0.75 }, { f: 587.33, d: 1.15 },
+                    { f: 493.88, d: 0.65 }, { f: 440.00, d: 0.65 }, { f: 369.99, d: 0.75 }, { f: 293.66, d: 1.45 }
+                ]
+            },
+            {
+                id: 1,
+                shortTitle: 'नववधू प्रिया मी बावरते',
+                fullTitle: '३. नववधू प्रिया मी बावरते',
+                tempoMs: 490,
+                instrument: 'bansuri',
+                lyrics: [
+                    '♪ नववधू प्रिया मी बावरते... लाजते पुढे सरते, फिरते... ♪',
+                    '♪ अंगणी फुले ही पारिजातकाची... सृष्टीच्या माहेरी आनंदाची लाट ♪',
+                    '♪ पारंपरिक मराठी लग्नगीत — बासरी व तबल्याच्या मधुर तालावर ♪'
+                ],
+                notes: [
+                    { f: 440.00, d: 0.55 }, { f: 493.88, d: 0.55 }, { f: 587.33, d: 0.95 }, { f: 554.37, d: 0.65 },
+                    { f: 493.88, d: 0.85 }, { f: 440.00, d: 0.65 }, { f: 369.99, d: 0.85 }, { f: 440.00, d: 1.15 },
+                    { f: 369.99, d: 0.55 }, { f: 329.63, d: 0.65 }, { f: 293.66, d: 0.85 }, { f: 369.99, d: 1.15 }
+                ]
+            },
+            {
+                id: 2,
+                shortTitle: 'सप्तपदी व वरात',
+                fullTitle: '४. सप्तपदी व वरात — सनई-चौघडा',
+                tempoMs: 410,
+                instrument: 'shehnai',
+                lyrics: [
+                    '♪ वाजंत्री धुंद, सनईचे सूर... तन्मयराजांची आली वरात दारी ♪',
+                    '♪ सप्तपदीचे सात पाऊल... जन्मोजन्मीची साथ अभंग ♪',
+                    '♪ ढोल-ताशा व हलगीच्या गजरात मंगल सोहळा ♪'
+                ],
+                notes: [
+                    { f: 293.66, d: 0.45 }, { f: 369.99, d: 0.45 }, { f: 440.00, d: 0.55 }, { f: 587.33, d: 0.75 },
+                    { f: 659.25, d: 0.55 }, { f: 739.99, d: 0.65 }, { f: 659.25, d: 0.55 }, { f: 587.33, d: 0.75 },
+                    { f: 493.88, d: 0.55 }, { f: 587.33, d: 0.55 }, { f: 440.00, d: 0.65 }, { f: 587.33, d: 0.95 }
+                ]
+            }
+        ];
+
+        function toggleMusicDrawer() {
+            const drawer = document.getElementById('music-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function updateTrackDrawerUI() {
+            const activeClass = 'w-full text-left px-3 py-2 rounded-xl bg-haldiGold/25 border border-haldiGold/70 text-champagneLight flex items-center justify-between transition cursor-pointer';
+            const inactiveClass = 'w-full text-left px-3 py-2 rounded-xl bg-black/35 border border-templeGold/25 text-creamSilk/90 hover:border-haldiGold/50 flex items-center justify-between transition cursor-pointer';
+
+            const hostedBtn = document.getElementById('track-btn-hosted');
+            if (hostedBtn) {
+                hostedBtn.className = (currentMode === 'hosted') ? activeClass : inactiveClass;
+            }
+
+            for (let i = 0; i < 3; i++) {
+                const btn = document.getElementById(`track-btn-${i}`);
+                if (!btn) continue;
+                btn.className = (currentMode === 'synth' && currentTrackIndex === i) ? activeClass : inactiveClass;
+            }
+        }
+
+        function selectHostedMarathiSong() {
+            stopMarathiMusic(true);
+            currentMode = 'hosted';
+            updateTrackDrawerUI();
+            startMarathiMusic(false);
+        }
+
+        function selectMarathiTrack(index) {
+            stopMarathiMusic(true);
+            currentMode = 'synth';
+            currentTrackIndex = index;
+            updateTrackDrawerUI();
+            startMarathiMusic(index === 0);
+            showToast('सुरू आहे: ' + marathiWeddingTracks[index].fullTitle);
+        }
+
+        function replayMangalashtak() {
+            selectMarathiTrack(0);
+        }
+
+        function switchMarathiTrack(step) {
+            // Cycle: hosted -> synth 0 -> synth 1 -> synth 2 -> hosted
+            const totalSlots = marathiWeddingTracks.length + 1;
+            let currentSlot = currentMode === 'hosted' ? 0 : (currentTrackIndex + 1);
+            if (currentMode === 'custom') currentSlot = 0;
+            const nextSlot = (currentSlot + step + totalSlots) % totalSlots;
+            if (nextSlot === 0) {
+                selectHostedMarathiSong();
+            } else {
+                selectMarathiTrack(nextSlot - 1);
+            }
+        }
+
+        function handleCustomAudioUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            stopMarathiMusic(true);
+            if (customAudioElement) {
+                customAudioElement.pause();
+            }
+
+            const objectUrl = URL.createObjectURL(file);
+            customAudioElement = new Audio(objectUrl);
+            customAudioElement.loop = true;
+            customAudioName = file.name.replace(/\.[^/.]+$/, '');
+            currentMode = 'custom';
+
+            customAudioElement.play().then(() => {
+                weddingState.audioPlaying = true;
+                document.getElementById('music-bars').classList.add('playing');
+                document.getElementById('audio-label').textContent = customAudioName + ' On';
+                document.getElementById('custom-mp3-label').textContent = customAudioName;
+                updateTrackDrawerUI();
+
+                const ticker = document.getElementById('lyrics-ticker');
+                document.getElementById('lyrics-text').textContent = 'सुरू आहे: ' + customAudioName;
+                ticker.classList.remove('opacity-0');
+                showToast('मराठी गाणे सुरू झाले: ' + customAudioName);
+            }).catch(() => {
+                showToast('कृपया प्ले बटणावर क्लिक करा.');
+            });
+        }
+
+        function playTempleBellChime() {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const partials = [523.25, 1046.5, 1567.98, 2093.0];
+            partials.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                const peak = 0.055 / (idx + 1);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(peak, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6 - idx * 0.4);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 2.7);
+            });
+        }
+
+        function playMarathiLeadNote(freq, startTime, duration, instrumentType) {
+            if (!audioCtx || !weddingState.audioPlaying) return;
+
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const vibrato = audioCtx.createOscillator();
+            const vibratoGain = audioCtx.createGain();
+            const filterNode = audioCtx.createBiquadFilter();
+            const envGain = audioCtx.createGain();
+
+            if (instrumentType === 'bansuri') {
+                osc1.type = 'sine';
+                osc2.type = 'triangle';
+                osc1.frequency.setValueAtTime(freq, startTime);
+                osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+                vibrato.type = 'sine';
+                vibrato.frequency.setValueAtTime(4.8, startTime);
+                vibratoGain.gain.setValueAtTime(freq * 0.011, startTime);
+
+                filterNode.type = 'lowpass';
+                filterNode.frequency.setValueAtTime(1850, startTime);
+
+                envGain.gain.setValueAtTime(0.0001, startTime);
+                envGain.gain.exponentialRampToValueAtTime(0.068, startTime + 0.12);
+                envGain.gain.setValueAtTime(0.058, startTime + duration - 0.14);
+                envGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+            } else {
+                osc1.type = 'sawtooth';
+                osc2.type = 'triangle';
+                osc1.frequency.setValueAtTime(freq, startTime);
+                osc2.frequency.setValueAtTime(freq * 1.003, startTime);
+
+                vibrato.type = 'sine';
+                vibrato.frequency.setValueAtTime(5.5, startTime);
+                vibratoGain.gain.setValueAtTime(freq * 0.014, startTime);
+
+                filterNode.type = 'bandpass';
+                filterNode.frequency.setValueAtTime(1180, startTime);
+                filterNode.Q.setValueAtTime(1.75, startTime);
+
+                envGain.gain.setValueAtTime(0.0001, startTime);
+                envGain.gain.exponentialRampToValueAtTime(0.055, startTime + 0.12);
+                envGain.gain.setValueAtTime(0.048, startTime + duration - 0.15);
+                envGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+            }
+
+            vibrato.connect(vibratoGain);
+            vibratoGain.connect(osc1.frequency);
+
+            osc1.connect(filterNode);
+            osc2.connect(filterNode);
+            filterNode.connect(envGain);
+            envGain.connect(audioCtx.destination);
+
+            osc1.start(startTime);
+            osc2.start(startTime);
+            vibrato.start(startTime);
+
+            osc1.stop(startTime + duration + 0.05);
+            osc2.stop(startTime + duration + 0.05);
+            vibrato.stop(startTime + duration + 0.05);
+        }
+
+        function playChaughadaTablaBeat(startTime, beatMod) {
+            if (!audioCtx || !weddingState.audioPlaying) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+
+            if (beatMod === 0) {
+                osc.frequency.setValueAtTime(148, startTime);
+                osc.frequency.exponentialRampToValueAtTime(70, startTime + 0.28);
+                gain.gain.setValueAtTime(0.0001, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.085, startTime + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.42);
+            } else if (beatMod === 2) {
+                osc.frequency.setValueAtTime(195, startTime);
+                osc.frequency.exponentialRampToValueAtTime(110, startTime + 0.2);
+                gain.gain.setValueAtTime(0.0001, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.055, startTime + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.28);
+            } else {
+                osc.frequency.setValueAtTime(310, startTime);
+                osc.frequency.exponentialRampToValueAtTime(235, startTime + 0.12);
+                gain.gain.setValueAtTime(0.0001, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.036, startTime + 0.01);
+                gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.18);
+            }
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + 0.45);
+        }
+
+        function startMarathiMusic(withBell = false) {
+            if (currentMode === 'custom' && customAudioElement) {
+                customAudioElement.play().then(() => {
+                    weddingState.audioPlaying = true;
+                    document.getElementById('music-bars').classList.add('playing');
+                    document.getElementById('audio-label').textContent = customAudioName + ' On';
+                    document.getElementById('lyrics-ticker').classList.remove('opacity-0');
+                }).catch(() => {});
+                return;
+            }
+
+            if (currentMode === 'hosted') {
+                const hostedEl = document.getElementById('hosted-wedding-audio');
+                if (hostedEl) {
+                    hostedEl.play().then(() => {
+                        weddingState.audioPlaying = true;
+                        document.getElementById('music-bars').classList.add('playing');
+                        document.getElementById('audio-label').textContent = hostedSongName + ' On';
+                        const ticker = document.getElementById('lyrics-ticker');
+                        document.getElementById('lyrics-text').textContent = '♪ ॥ शुभमंगल सावधान ॥ चि.सौ.का. सृष्टी व चि. तन्मय शुभ विवाह सोहळा ♪';
+                        ticker.classList.remove('opacity-0');
+                        updateTrackDrawerUI();
+                    }).catch(() => {
+                        // Graceful fallback to built-in Mangalashtak synth if MP3 not uploaded yet
+                        currentMode = 'synth';
+                        currentTrackIndex = 0;
+                        updateTrackDrawerUI();
+                        startSynthTrack(true);
+                    });
+                    return;
+                }
+            }
+
+            startSynthTrack(withBell);
+        }
+
+        function startSynthTrack(withBell = false) {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const track = marathiWeddingTracks[currentTrackIndex];
+                weddingState.audioPlaying = true;
+                document.getElementById('music-bars').classList.add('playing');
+                document.getElementById('audio-label').textContent = track.shortTitle + ' On';
+
+                const ticker = document.getElementById('lyrics-ticker');
+                const lyricsText = document.getElementById('lyrics-text');
+                lyricsText.textContent = track.lyrics[0];
+                ticker.classList.remove('opacity-0');
+
+                if (withBell) {
+                    playTempleBellChime();
+                }
+
+                // Soft Tanpura Drone (Sa = D3 / 146.83Hz, Pa = A3 / 220.00Hz)
+                const now = audioCtx.currentTime;
+                tanpuraGain = audioCtx.createGain();
+                tanpuraGain.gain.setValueAtTime(0.0001, now);
+                tanpuraGain.gain.exponentialRampToValueAtTime(0.018, now + 1.2);
+                tanpuraGain.connect(audioCtx.destination);
+
+                tanpuraOsc1 = audioCtx.createOscillator();
+                tanpuraOsc1.type = 'triangle';
+                tanpuraOsc1.frequency.setValueAtTime(146.83, now);
+                tanpuraOsc1.connect(tanpuraGain);
+                tanpuraOsc1.start(now);
+
+                tanpuraOsc2 = audioCtx.createOscillator();
+                tanpuraOsc2.type = 'sine';
+                tanpuraOsc2.frequency.setValueAtTime(220.00, now);
+                tanpuraOsc2.connect(tanpuraGain);
+                tanpuraOsc2.start(now);
+
+                let noteIndex = 0;
+                let beatCount = 0;
+
+                const scheduleStep = () => {
+                    if (!weddingState.audioPlaying || !audioCtx) return;
+                    const t = audioCtx.currentTime + 0.04;
+
+                    playChaughadaTablaBeat(t, beatCount % 4);
+                    beatCount++;
+
+                    if (beatCount % 2 === 1) {
+                        const item = track.notes[noteIndex % track.notes.length];
+                        playMarathiLeadNote(item.f, t, item.d, track.instrument);
+                        noteIndex++;
+
+                        if (noteIndex % 4 === 0) {
+                            const lyricIdx = Math.floor(noteIndex / 4) % track.lyrics.length;
+                            lyricsText.textContent = track.lyrics[lyricIdx];
+                        }
+                    }
+                };
+
+                scheduleStep();
+                musicLoopTimer = setInterval(scheduleStep, track.tempoMs);
+            } catch (e) {
+                console.warn('Web Audio API unavailable:', e);
+            }
+        }
+
+        function stopMarathiMusic(keepTicker = false) {
+            weddingState.audioPlaying = false;
+            if (musicLoopTimer) clearInterval(musicLoopTimer);
+
+            const hostedEl = document.getElementById('hosted-wedding-audio');
+            if (hostedEl) {
+                hostedEl.pause();
+            }
+
+            if (customAudioElement) {
+                customAudioElement.pause();
+            }
+
+            if (tanpuraOsc1) {
+                try { tanpuraOsc1.stop(); } catch (e) {}
+                tanpuraOsc1 = null;
+            }
+            if (tanpuraOsc2) {
+                try { tanpuraOsc2.stop(); } catch (e) {}
+                tanpuraOsc2 = null;
+            }
+
+            document.getElementById('music-bars').classList.remove('playing');
+            let labelTitle = marathiWeddingTracks[currentTrackIndex].shortTitle;
+            if (currentMode === 'hosted') labelTitle = hostedSongName;
+            if (currentMode === 'custom') labelTitle = customAudioName;
+            document.getElementById('audio-label').textContent = labelTitle + ' Off';
+
+            if (!keepTicker) {
+                document.getElementById('lyrics-ticker').classList.add('opacity-0');
+            }
+        }
+
+        function toggleMarathiMusic() {
+            if (weddingState.audioPlaying) {
+                stopMarathiMusic(false);
+            } else {
+                startMarathiMusic(currentMode === 'synth' && currentTrackIndex === 0);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 6. LIVE WEDDING COUNTDOWN TIMER, RSVP & CLIENT DEMO CUSTOMIZER
+         * ============================================================================
+         */
+        function toMarathiDigits(numStr) {
+            const marathiMap = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+            return String(numStr).replace(/\d/g, d => marathiMap[d]);
+        }
+
+        function updateCountdown() {
+            const targetTime = new Date(weddingState.dateISO).getTime();
+            const now = Date.now();
+            const diff = Math.max(0, targetTime - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+
+        function handleRSVPSubmit(e) {
+            e.preventDefault();
+            const guestName = document.getElementById('rsvp-name').value.trim() || 'आदरणीय अतिथी';
+            document.getElementById('confirmed-guest-name').textContent = guestName;
+            document.getElementById('rsvp-form').classList.add('hidden');
+            document.getElementById('rsvp-confirmation').classList.remove('hidden');
+            showToast('धन्यवाद! ' + guestName + ' यांची नोंदणी झाली आहे.');
+        }
+
+        function resetRSVP() {
+            document.getElementById('rsvp-confirmation').classList.add('hidden');
+            document.getElementById('rsvp-form').classList.remove('hidden');
+        }
+
+        function toggleCustomizerModal() {
+            const modal = document.getElementById('customizer-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function applyClientCustomization() {
+            const bride = document.getElementById('edit-bride').value.trim() || 'चि.सौ.का. सृष्टी';
+            const groom = document.getElementById('edit-groom').value.trim() || 'चि. तन्मय';
+            const rawDate = document.getElementById('edit-date').value || '2026-12-28';
+            const venue = document.getElementById('edit-venue').value.trim() || 'स्वानंद मॅरेज हॉल';
+            const city = document.getElementById('edit-city').value.trim() || 'बि-कॅबीन रोड, अंबरनाथ (पूर्व)';
+            const hosts = document.getElementById('edit-hosts').value.trim() || 'समस्त अलगेरा परिवार';
+
+            weddingState.bride = bride;
+            weddingState.groom = groom;
+            weddingState.dateISO = `${rawDate}T12:20:00+05:30`;
+            weddingState.venue = venue;
+            weddingState.city = city;
+            weddingState.hosts = hosts;
+
+            const [yyyy, mm, dd] = rawDate.split('-');
+            const formattedMarathiDate = `दि. ${toMarathiDigits(dd)}/${toMarathiDigits(mm)}/${toMarathiDigits(yyyy)} • दु. १२ वा. २० मि.`;
+            weddingState.displayDateMarathi = formattedMarathiDate;
+
+            // Update DOM Elements
+            const shortBride = bride.replace('चि.सौ.का.', '').trim();
+            const shortGroom = groom.replace('चि.', '').trim();
+            document.getElementById('nav-monogram').textContent = `${shortBride} ♥ ${shortGroom}`;
+            document.getElementById('hero-couple-names').innerHTML = `${bride} <span class="text-2xl sm:text-4xl align-middle text-champagneLight">व</span> ${groom}`;
+            document.getElementById('hero-wedding-date').textContent = formattedMarathiDate;
+            document.getElementById('bride-card-name').textContent = bride;
+            document.getElementById('groom-card-name').textContent = groom;
+            document.getElementById('venue-title').textContent = venue;
+            document.getElementById('venue-location').textContent = city;
+            document.getElementById('hosts-name').textContent = hosts;
+            document.getElementById('footer-names').textContent = `${bride} व ${groom}`;
+            document.getElementById('maps-link').href = `https://maps.google.com/?q=${encodeURIComponent(venue + ' ' + city)}`;
+
+            // Regenerate 3D Marathi Invitation Card Texture live
+            if (innerCardMesh) {
+                const updatedTexture = createMarathiCardTexture(bride, groom, formattedMarathiDate, venue, city);
+                innerCardMesh.material.map = updatedTexture;
+                innerCardMesh.material.needsUpdate = true;
+            }
+
+            updateCountdown();
+            toggleCustomizerModal();
+            showToast(`${bride} व ${groom} यांची 3D निमंत्रण पत्रिका अद्ययावत झाली!`);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3800);
+        }
+
+        // Start 3D Engine & Countdown on Window Load
+        window.onload = function () {
+            initThreeScene();
+            animate();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        };
+    </script>
+</body>
+</html>
